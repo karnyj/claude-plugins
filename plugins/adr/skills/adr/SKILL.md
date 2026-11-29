@@ -143,7 +143,8 @@ A line is written once. An amendment leaves it alone unless the amendment change
 about, and even then the line says only the new subject, never what the amendment says. When an ADR is
 superseded, the new ADR's line takes the place of the old one's.
 
-The index also says to read the relevant ADR before planning or changing what it covers.
+The index also says to read an ADR when work touches its topic. Where the index already has a sentence
+to that effect, keep it as it is.
 
 No `@` on the entries. ADRs are read when relevant, not always on: always-on context must be concise
 and always relevant, and full ADRs are not.
