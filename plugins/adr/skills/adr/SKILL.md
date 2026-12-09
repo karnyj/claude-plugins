@@ -90,6 +90,18 @@ Having to do either, for a change that leaves the decision standing, is a strong
 statement, or the whole ADR, should not have been there in the first place. Tell the user which you
 think it is.
 
+An amendment, and changing a statement where it is, both have to be necessary. Changing an ADR to
+keep its status current is not allowed: an ADR is not a status document.
+
+- **An amendment** is necessary only when the work changes the architectural decision, and that
+  change is meaningful.
+- **Removing a statement or putting it in the past tense** is necessary only when it is meaningful.
+
+A change is meaningful when someone reading the ADR before changing what it covers would choose
+differently with it than without it. Neither is necessary when the ADR as it stands can be
+understood as not conflicting with the work. Check whether a change is necessary before making it.
+For an amendment, a fresh-context reviewer checks it again: see "Process".
+
 ## Format
 
 ADRs live in `docs/adr/`, one file per ADR, named `NNNN-<the-decision-in-a-few-words>.md` with the
@@ -161,19 +173,24 @@ what the user said: it understood everything and didn't diverge.
 
 1. Check that it earns an ADR, or, for an amendment, that what it adds would: see "What earns an
    ADR". Being asked for an ADR doesn't make something one. If it's a user story, a UI/UX decision,
-   a bug fix or a list, say so and don't write it. If an amendment would only record that things
-   have moved on, don't write it either: see "Amending or superseding".
+   a bug fix or a list, say so and don't write it. If an amendment isn't necessary, don't write it
+   either: see "Amending or superseding".
 2. Gather the sources: the code, the docs, and the user's own words. Ask the user about anything
    unknown that blocks the draft. If the ADR can't be written without inventing something, don't
    write it: ask the user.
 3. Draft it. For a new ADR, also draft its index line, following "The index".
 4. Review it with fresh-context subagents, one concern per subagent, on Sonnet:
    - **correctness against the sources:** every claim checked against the code and the user's words;
-   - **these rules.**
+   - **these rules;**
+   - **for an amendment, whether it is actually necessary,** as "Amending or superseding" sets out.
+     The reviewer weighs your justification but works the question out for itself, and says whether
+     the ADR as it stands can be understood as not conflicting with the work, which would make the
+     amendment unnecessary.
 
    A subagent doesn't have this skill loaded: give it the draft's path, the draft index line, the
    path of this file, and the sources. Give the correctness reviewer the user's statements verbatim,
-   so a rule that came from the user isn't flagged as unsourced.
+   so a rule that came from the user isn't flagged as unsourced. Give the necessity reviewer the work
+   that prompted the amendment, and your justification for why the amendment is required.
 5. Judge every finding yourself. Don't obey a review blindly. Reject a suggestion that replaces the
    user's own words, or that reopens something the user ruled.
 6. A new ADR: add its line to the index. An amendment: leave the index alone, unless the amendment
